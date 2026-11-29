@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Kazzly Diary</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><title>Kazzly Diary</title>
 <style>
 :root{--bg:#050505;--ac:#ff7a1a;--tx:#f4f4f5;--mu:#8d8d96;--bl:22px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -398,6 +398,11 @@ html.lgr [data-st=glass][data-tr=on] .lens{backdrop-filter:blur(1px) url(#lgL) s
 .lkp svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lkc{margin-top:24px;background:transparent;border:0;color:var(--mu);font:inherit;font-size:16px;cursor:pointer;padding:8px 16px}
 [data-th=light] .lkp button{background:rgba(0,0,0,.05)}
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior:none}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.sc{min-width:0}
+.cd.td{display:block;width:auto;height:auto;margin:0}
+.sq.ck{display:block;width:auto;height:auto;border:0;border-radius:0}
 </style></head>
 <body data-st="glass" data-tr="on"><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><linearGradient id="kzPw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6cdc0"/></linearGradient><linearGradient id="kzPb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4b55"/><stop offset="1" stop-color="#121215"/></linearGradient></defs></svg>
 <div id="fx"></div><canvas id="cv"></canvas><div id="ob"><div id="ob-c"></div></div>
