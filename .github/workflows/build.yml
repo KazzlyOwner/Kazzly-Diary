@@ -26,7 +26,7 @@ jobs:
         run: node scripts/make-icons.js
       - name: Preparar la web
         shell: bash
-        run: mkdir -p www && cp index.html www/index.html
+        run: mkdir -p www && cp index.html extras.js www/
       - name: Compilar Windows
         if: runner.os == 'Windows'
         run: npx electron-builder --win --publish never
@@ -63,7 +63,7 @@ jobs:
       - name: Generar iconos
         run: node scripts/make-icons.js
       - name: Preparar la web
-        run: mkdir -p www && cp index.html www/index.html
+        run: mkdir -p www && cp index.html extras.js www/
       - name: Crear proyecto Android
         run: |
           npx cap add android
