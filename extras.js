@@ -20,7 +20,7 @@ main{padding-bottom:170px}
 #kzFab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 #kzFab:active{transform:scale(.9)}
 #kzFab.on{z-index:14}#kzFab.on svg{transform:rotate(135deg)}
-body:has(#p0:not(.on)) #kzFab,body:has(#ne:not([hidden])) #kzFab,body:has(#en:not([hidden])) #kzFab,body:has(#ent:not([hidden])) #kzFab,body:has(#tp:not([hidden])) #kzFab,body:has(#lk:not([hidden])) #kzFab,body:has(#ob) #kzFab{display:none}
+body:has(#p0:not(.on)) #kzFab,body:has(#ne:not([hidden])) #kzFab,body:has(#en:not([hidden])) #kzFab,body:has(#ent:not([hidden])) #kzFab,body:has(#tp:not([hidden])) #kzFab,body:has(#lk:not([hidden])) #kzFab,body:has(#ob:not(.x)) #kzFab{display:none}
 #kzScrim{position:fixed;inset:0;z-index:13;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
 #kzScrim.on{opacity:1;pointer-events:auto}
 .kz-md{margin:2px 0 12px}.kz-mdl{font-size:13px;color:var(--mu)}
