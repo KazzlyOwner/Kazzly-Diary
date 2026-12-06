@@ -6,7 +6,7 @@
   const U = '\u0332'; // marca de subrayado (combinación Unicode, funciona en un textarea)
   const strip = s => (s || '').split(U).join('');
   const feature = (name, fn) => { try { fn(); } catch (e) { console.error('[extras] ' + name + ':', e); } };
-  window.KZ_EXTRAS = '2.0-etapa2';
+  window.KZ_EXTRAS = '2.0-etapa2.1';
 
   /* ---------- Estilos ---------- */
   feature('css', () => {
@@ -14,9 +14,9 @@
     st.textContent = `
 main{padding-bottom:170px}
 #p0>.ad{display:none}
-#p0>.ad.kz-open{display:block;position:fixed;z-index:14;left:max(16px,calc(50vw - 264px));right:max(16px,calc(50vw - 264px));bottom:calc(168px + env(safe-area-inset-bottom,0px));margin:0;transform-origin:100% 100%;animation:kzPop .28s cubic-bezier(.2,.9,.3,1.15)}
+#p0>.ad.kz-open{display:block;position:fixed;z-index:14;left:max(16px,calc(50vw - 264px));right:max(16px,calc(50vw - 264px));bottom:calc(168px + env(safe-area-inset-bottom,0px));margin:0;max-height:calc(100vh - 190px - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 190px - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;transform-origin:100% 100%;animation:kzPop .28s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes kzPop{from{opacity:0;transform:translateY(14px) scale(.9)}}
-#kzFab{position:fixed;z-index:6;right:max(16px,calc(50vw - 264px));bottom:calc(98px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--ac);color:#000;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 45%,transparent),0 2px 8px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+#kzFab{position:fixed;z-index:6;right:max(16px,calc(50vw - 264px));bottom:calc(98px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;padding:0;background:var(--ac);color:#000;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 45%,transparent),0 2px 8px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 #kzFab svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 #kzFab:active{transform:scale(.9)}
 #kzFab.on{z-index:14}#kzFab.on svg{transform:rotate(135deg)}
@@ -51,11 +51,16 @@ body:has(#p0:not(.on)) #kzFab,body:has(#ne:not([hidden])) #kzFab,body:has(#en:no
     fab.setAttribute('aria-label', 'Crear nota o misión'); fab.setAttribute('aria-expanded', 'false');
     fab.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
     const scrim = document.createElement('div'); scrim.id = 'kzScrim';
-    document.body.append(scrim, fab);
+    // El cuadro vive dentro de <main>, que crea su propio contexto de apilado (z-index:1).
+    // La capa oscura debe estar en ESE mismo contexto: si está en <body> queda por encima
+    // del cuadro, lo oscurece y se come todos los toques (Agregar, campo, Nota/Misión).
+    (document.querySelector('main') || document.body).appendChild(scrim);
+    document.body.appendChild(fab);
     const open = o => {
       ad.classList.toggle('kz-open', o); fab.classList.toggle('on', o);
       scrim.classList.toggle('on', o); fab.setAttribute('aria-expanded', String(o));
-      if (o) setTimeout(() => { const t = $('#tin'); if (t) t.focus({ preventScroll: true }); }, 60);
+      // en pantallas táctiles no se enfoca solo: el teclado redimensiona la pantalla y mueve el botón
+      if (o && !matchMedia('(pointer: coarse)').matches) setTimeout(() => { const t = $('#tin'); if (t) t.focus({ preventScroll: true }); }, 60);
     };
     const afterAdd = () => setTimeout(() => { if (!$('#tin').value) open(false); }, 40);
     fab.addEventListener('click', () => open(!ad.classList.contains('kz-open')));
